@@ -136,14 +136,27 @@ jobs:
           cache: true
       - name: Préparer le projet
         run: bash tool/bootstrap.sh
+      # Simulateur choisi de façon stable : le runtime iOS le plus récent
+      # installé, puis le premier iPhone de ce runtime (avant, on prenait le
+      # premier iPhone venu, dans un ordre qui change d'une image macOS à
+      # l'autre). On attend ensuite qu'il ait FINI de démarrer : « simctl boot »
+      # rend la main avant, et si Flutter lance l'app trop tôt, il ne se
+      # connecte jamais au journal du simulateur (« Error waiting for a debug
+      # connection: The log reader failed unexpectedly »), et les tests
+      # restent bloqués sans démarrer.
       - name: Démarrer un simulateur d'iPhone
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "
-          import json, sys
+          import json, re, sys
           d = json.load(sys.stdin)['devices']
-          print(next(x['udid'] for k, v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
-          echo "Simulateur : $UDID"
+          def version(k):
+              m = re.search(r'iOS-(\d+)-(\d+)', k)
+              return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+          runtimes = sorted((k for k in d if 'iOS' in k), key=version, reverse=True)
+          print(next(x['udid'] for k in runtimes for x in d[k] if x['name'].startswith('iPhone')))")
+          xcrun simctl list devices | grep "$UDID"
           xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
           echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
       # Il arrive que l'app se lance sur le simulateur sans que les tests
       # démarrent jamais (Flutter n'arrive pas à s'y connecter) : l'étape
@@ -176,6 +189,7 @@ jobs:
               echo "Redémarrage du simulateur avant le second essai"
               xcrun simctl shutdown "$SIM_UDID" || true
               xcrun simctl boot "$SIM_UDID"
+              xcrun simctl bootstatus "$SIM_UDID" -b
             fi
           done
           echo "::error::Les tests iOS sont restés bloqués deux fois de suite."
