@@ -67,6 +67,12 @@ man.write_text(s)
 print('Info.plist et AndroidManifest.xml mis à jour')
 PY
 
+# iPhone uniquement : sans ça, l'App Store exige des captures iPad et teste
+# l'app sur iPad. Sur iPad, elle reste installable en mode iPhone agrandi.
+# À ne pas changer une fois l'app publiée : Apple interdit de retirer l'iPad.
+sed -i.bak -E 's/TARGETED_DEVICE_FAMILY = "?1,2"?;/TARGETED_DEVICE_FAMILY = 1;/' ios/Runner.xcodeproj/project.pbxproj
+rm -f ios/Runner.xcodeproj/project.pbxproj.bak
+
 flutter pub get
 # 4. Icônes de l'application (assets/icon.png) pour Android et iOS
 dart run flutter_launcher_icons

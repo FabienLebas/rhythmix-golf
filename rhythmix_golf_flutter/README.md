@@ -38,6 +38,9 @@ C'est le portage de la version web, avec les mêmes algorithmes de détection. C
 ### Historique du tempo
 Chaque vidéo analysée ajoute un point (ratio montée : descente) à l'historique du mode en cours, grand jeu ou putting (`lib/history_card.dart`). Le graphique montre la cible (3 ou 2) et les zones « Trop lent » (au-dessus), « Dans la cible » (± 0,15) et « Trop rapide » (en dessous). Retoucher les repères met à jour le point de la même vidéo. Les données sont stockées sur l'appareil avec `shared_preferences` (pas de base de données), 200 points maximum par mode, avec un bouton pour effacer.
 
+### iPhone uniquement
+L'app iOS cible l'**iPhone seulement** (`TARGETED_DEVICE_FAMILY = 1`, imposé aussi par `tool/bootstrap.sh`). L'App Store ne demande donc pas de captures iPad et ne teste pas l'app sur iPad. Elle reste installable sur iPad, en mode iPhone agrandi. Ne pas repasser à `"1,2"` sans avoir vérifié l'interface sur iPad, et ne plus retirer l'iPad une fois l'app publiée avec : Apple l'interdit.
+
 ### Langues
 L'app existe en **français, anglais et espagnol**. Elle suit la langue de l'appareil (première langue préférée que l'app traduit, sinon l'anglais). Les nombres et les dates suivent la langue : `0,81 s` en français et en espagnol, `0.81 s` en anglais, `14 mars` / `Mar 14` / `14 mar`.
 
