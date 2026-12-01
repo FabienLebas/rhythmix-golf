@@ -136,47 +136,43 @@ jobs:
           cache: true
       - name: Préparer le projet
         run: bash tool/bootstrap.sh
+      # Simulateur choisi de façon stable : le runtime iOS le plus récent
+      # installé, puis le premier iPhone de ce runtime (avant, on prenait le
+      # premier iPhone venu, dans un ordre qui change d'une image macOS à
+      # l'autre). On attend qu'il ait fini de démarrer avant de lancer les tests.
       - name: Démarrer un simulateur d'iPhone
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "
-          import json, sys
+          import json, re, sys
           d = json.load(sys.stdin)['devices']
-          print(next(x['udid'] for k, v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
-          echo "Simulateur : $UDID"
+          def version(k):
+              m = re.search(r'iOS-(\d+)-(\d+)', k)
+              return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+          runtimes = sorted((k for k in d if 'iOS' in k), key=version, reverse=True)
+          print(next(x['udid'] for k in runtimes for x in d[k] if x['name'].startswith('iPhone')))")
+          xcrun simctl list devices | grep "$UDID"
           xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
           echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
-      # Il arrive que l'app se lance sur le simulateur sans que les tests
-      # démarrent jamais (Flutter n'arrive pas à s'y connecter) : l'étape
-      # restait alors bloquée jusqu'à la limite de 45 min du job. On coupe donc
-      # chaque essai au bout de 15 min (un passage normal prend ~9 min) et,
-      # seulement dans ce cas, on redémarre le simulateur et on réessaie une
-      # fois. Un vrai échec de test n'est pas relancé.
+      # Les tests d'intégration passent par XCTest (xcodebuild test) et non par
+      # « flutter test integration_test » : sur le simulateur, l'outil Flutter
+      # attend l'adresse de l'app dans le journal du simulateur, et cette
+      # lecture échouait au hasard (« Error waiting for a debug connection: The
+      # log reader failed unexpectedly ») : les tests ne démarraient jamais.
+      # Ici, l'app est compilée avec integration_test/app_test.dart comme point
+      # d'entrée, et ios/RunnerTests/RunnerTests.swift récupère les résultats
+      # des tests Dart auprès du plugin integration_test.
       - name: Tests sur simulateur iOS
         run: |
-          LIMITE=900  # secondes par essai
-          for essai in 1 2; do
-            rm -f "$RUNNER_TEMP/bloque"
-            flutter test integration_test -d "$SIM_UDID" --reporter expanded &
-            pid=$!
-            ( sleep "$LIMITE"
-              touch "$RUNNER_TEMP/bloque"
-              echo "::warning::Essai $essai bloqué après $((LIMITE / 60)) min : arrêt des tests."
-              pkill -TERM -P "$pid" 2>/dev/null; kill -TERM "$pid" 2>/dev/null
-              sleep 15
-              pkill -KILL -P "$pid" 2>/dev/null; kill -KILL "$pid" 2>/dev/null ) &
-            garde=$!
-            code=0
-            wait "$pid" || code=$?
-            pkill -P "$garde" 2>/dev/null || true
-            kill "$garde" 2>/dev/null || true
-            if [ ! -f "$RUNNER_TEMP/bloque" ]; then
-              exit "$code"  # terminé à temps : succès ou vrai échec
-            fi
-            if [ "$essai" = 1 ]; then
-              echo "Redémarrage du simulateur avant le second essai"
-              xcrun simctl shutdown "$SIM_UDID" || true
-              xcrun simctl boot "$SIM_UDID"
-            fi
-          done
-          echo "::error::Les tests iOS sont restés bloqués deux fois de suite."
-          exit 1
+          flutter build ios --config-only --simulator --debug integration_test/app_test.dart
+          cd ios
+          xcodebuild test \
+            -workspace Runner.xcworkspace \
+            -scheme Runner \
+            -configuration Debug \
+            -destination "id=$SIM_UDID" \
+            -parallel-testing-enabled NO \
+            -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 1200 \
+            -maximum-test-execution-time-allowance 1200 \
+            CODE_SIGNING_ALLOWED=NO
