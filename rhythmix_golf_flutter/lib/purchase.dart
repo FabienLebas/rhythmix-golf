@@ -105,15 +105,23 @@ class PurchaseService extends ChangeNotifier {
       // Écouter le flux dès le démarrage : il livre aussi les achats interrompus
       // (paiement validé après la fermeture de l'app, validation parentale…).
       _sub = iap.purchaseStream.listen(_onPurchases, onError: (_) {});
-      storeAvailable = await iap.isAvailable();
-      if (storeAvailable) {
-        final r = await iap.queryProductDetails({kProductId});
-        if (r.productDetails.isNotEmpty) product = r.productDetails.first;
-      }
+      await _loadProduct();
     } catch (_) {
       storeAvailable = false;
     }
     notifyListeners();
+  }
+
+  /// Interroge le store pour le produit. Rappelée au moment d'acheter si le
+  /// premier essai a échoué (pas de réseau au lancement, store lent…), pour ne
+  /// pas rester bloqué sur « Achat indisponible » jusqu'au prochain démarrage.
+  Future<void> _loadProduct() async {
+    final iap = InAppPurchase.instance;
+    storeAvailable = await iap.isAvailable();
+    if (storeAvailable) {
+      final r = await iap.queryProductDetails({kProductId});
+      if (r.productDetails.isNotEmpty) product = r.productDetails.first;
+    }
   }
 
   @override
@@ -132,8 +140,19 @@ class PurchaseService extends ChangeNotifier {
   }
 
   Future<void> buy() async {
-    final p = product;
     if (purchasing) return;
+    if (product == null && !kIsWeb) {
+      purchasing = true;
+      message = null;
+      notifyListeners();
+      try {
+        await _loadProduct();
+      } catch (_) {
+        storeAvailable = false;
+      }
+      purchasing = false;
+    }
+    final p = product;
     if (!storeAvailable || p == null) {
       message = const PurchaseMessage(PurchaseIssue.buyUnavailable);
       notifyListeners();
