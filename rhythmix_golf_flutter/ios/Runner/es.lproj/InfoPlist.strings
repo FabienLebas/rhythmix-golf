@@ -1,0 +1,5 @@
+/* Textos de iOS en español */
+"CFBundleDisplayName" = "Rhythmix Golf";
+"NSCameraUsageDescription" = "Rhythmix Golf graba tu swing para medir tu tempo.";
+"NSMicrophoneUsageDescription" = "El sonido del vídeo sirve para detectar el impacto con la bola.";
+"NSPhotoLibraryUsageDescription" = "Rhythmix Golf abre los vídeos de tu swing para analizarlos.";
