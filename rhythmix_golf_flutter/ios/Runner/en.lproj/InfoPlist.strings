@@ -1,0 +1,5 @@
+/* iOS texts in English */
+"CFBundleDisplayName" = "Rhythmix Golf";
+"NSCameraUsageDescription" = "Rhythmix Golf films your swing to measure your tempo.";
+"NSMicrophoneUsageDescription" = "The video's sound is used to detect the moment you hit the ball.";
+"NSPhotoLibraryUsageDescription" = "Rhythmix Golf opens your swing videos to analyze them.";
