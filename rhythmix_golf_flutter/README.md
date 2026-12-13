@@ -42,13 +42,13 @@ Chaque vidéo analysée ajoute un point (ratio montée : descente) à l'historiq
 L'app iOS cible l'**iPhone seulement** (`TARGETED_DEVICE_FAMILY = 1`, imposé aussi par `tool/bootstrap.sh`). L'App Store ne demande donc pas de captures iPad et ne teste pas l'app sur iPad. Elle reste installable sur iPad, en mode iPhone agrandi. Ne pas repasser à `"1,2"` sans avoir vérifié l'interface sur iPad, et ne plus retirer l'iPad une fois l'app publiée avec : Apple l'interdit.
 
 ### Langues
-L'app existe en **français, anglais et espagnol**. Elle suit la langue de l'appareil (première langue préférée que l'app traduit, sinon l'anglais). Les nombres et les dates suivent la langue : `0,81 s` en français et en espagnol, `0.81 s` en anglais, `14 mars` / `Mar 14` / `14 mar`.
+L'app existe en **français, anglais, espagnol, allemand et japonais**. Elle suit la langue de l'appareil (première langue préférée que l'app traduit, sinon l'anglais). Les nombres et les dates suivent la langue : `0,81 s` en français, en espagnol et en allemand, `0.81 s` en anglais et en japonais, `14 mars` / `Mar 14` / `14 mar`.
 
-- Les textes sont dans `lib/l10n/app_fr.arb` (modèle), `app_en.arb` et `app_es.arb`. Le code Dart (`lib/l10n/app_localizations*.dart`, généré d'après `l10n.yaml`) est versionné et régénéré à chaque `flutter pub get` : ne pas le modifier à la main.
-- **Modifier un texte** : le changer dans les trois fichiers. Les messages avec variables (`{up}`, `{price}`…) doivent garder les mêmes variables dans les trois langues. `test/l10n_test.dart` échoue si une clé manque ou si une variable change.
+- Les textes sont dans `lib/l10n/app_fr.arb` (modèle), `app_en.arb`, `app_es.arb`, `app_de.arb` et `app_ja.arb`. Le code Dart (`lib/l10n/app_localizations*.dart`, généré d'après `l10n.yaml`) est versionné et régénéré à chaque `flutter pub get` : ne pas le modifier à la main.
+- **Modifier un texte** : le changer dans les cinq fichiers. Les messages avec variables (`{up}`, `{price}`…) doivent garder les mêmes variables dans toutes les langues. `test/l10n_test.dart` échoue si une clé manque ou si une variable change.
 - **Ajouter une langue** : copier `app_en.arb` en `app_xx.arb`, traduire, puis ajouter `xx` dans `CFBundleLocalizations` (`tool/bootstrap.sh`) et dans la liste des langues de `test/l10n_test.dart`.
 - Pas de texte en dur dans les écrans : tout passe par `AppLocalizations.of(context)`. Les textes qui dépendent d'un état (message de statut, conseil) sont construits à l'affichage, donc ils suivent un changement de langue en cours d'usage.
-- iOS : `CFBundleLocalizations` est réglé par `tool/bootstrap.sh` (sans lui, iOS ne transmet pas l'espagnol à Flutter). Les textes des autorisations caméra / micro / photos sont en anglais (langue de repli) ; les traduire demande d'ajouter des `InfoPlist.strings` dans Xcode.
+- iOS : `CFBundleLocalizations` est réglé par `tool/bootstrap.sh` (sans lui, iOS ne transmet à Flutter que l'anglais). Le nom de l'app et les textes des autorisations caméra / micro / photos sont traduits dans `ios/Runner/<langue>.lproj/InfoPlist.strings` (ces fichiers servent aussi à l'App Store pour connaître les langues de l'app). **Ajouter une langue** : un `app_<langue>.arb`, un `<langue>.lproj/InfoPlist.strings` référencé dans `project.pbxproj`, et la langue dans `CFBundleLocalizations` (`Info.plist` et `tool/bootstrap.sh`).
 - Fiche des stores (titre, description, captures d'écran) : à renseigner pour chaque langue dans App Store Connect et la Google Play Console, ce n'est pas dans le code.
 
 ### Gratuité et achat intégré
@@ -94,7 +94,7 @@ lib/
   paywall.dart         encadré « analyses gratuites » et fenêtre d'achat
   format.dart          nombres, dates et prix selon la langue
   texts.dart           noms des repères et verdicts du tempo, selon la langue
-  l10n/                textes : app_fr.arb (modèle), app_en.arb, app_es.arb
+  l10n/                textes : app_fr.arb (modèle), app_en/es/de/ja.arb
   strip.dart           dessin de la bande d'images
   detection.dart       algorithmes de détection (Dart pur)
   native.dart          appels au code natif
@@ -152,7 +152,7 @@ flutter test                                   # tests unitaires et d'interface 
 flutter test integration_test -d <appareil>    # sur simulateur iOS / émulateur Android / téléphone
 ```
 
-- `test/` : détection (parité exacte avec le site), réglages et historique, gratuité et achat intégré (faux App Store / Google Play, prix de lancement par devise), son du métronome (WAV), interface complète, analyse vidéo avec un faux décodeur natif, langues (`l10n_test.dart` : cohérence des .arb, choix de la langue, rendu en anglais et en espagnol). Les tests d'interface simulent un appareil en français, sauf `pumpApp(t, locale: …)`.
+- `test/` : détection (parité exacte avec le site), réglages et historique, gratuité et achat intégré (faux App Store / Google Play, prix de lancement par devise), son du métronome (WAV), interface complète, analyse vidéo avec un faux décodeur natif, langues (`l10n_test.dart` : cohérence des .arb, choix de la langue, rendu en anglais, espagnol, allemand et japonais). Les tests d'interface simulent un appareil en français, sauf `pumpApp(t, locale: …)`.
 - `integration_test/` : décodage natif d'une vraie vidéo de swing (H.264 + AAC), son réel du métronome, analyse de bout en bout. La vidéo est dans `integration_test/swing_video.g.dart` : elle n'est pas embarquée dans l'app publiée.
 - Pour les tests, `AppState` accepte un faux métronome et un faux service d'achat (`AppState(metronome: …, purchase: …)`).
 
