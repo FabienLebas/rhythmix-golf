@@ -20,7 +20,7 @@ Même principe ailleurs : en Espagne, la fiche Espagnol (Espagne) est lue avec l
 **Nouveautés de cette version (1.0.4)**
 
 ```
-Petites améliorations et corrections.
+L'app est maintenant disponible en allemand et en japonais.
 
 Rappel : tes 3 premières analyses vidéo sont gratuites. Ensuite, débloque les analyses illimitées à vie en un seul paiement, pour le prix d'un seau de balles de practice : pas d'abonnement, pas de surprise.
 ```
@@ -74,7 +74,7 @@ Your videos stay on your iPhone: they are analysed on the device and never sent 
 **What's New in This Version**
 
 ```
-Minor improvements and fixes.
+The app is now available in German and Japanese.
 
 Reminder: your first 3 video analyses are free. After that, unlock unlimited analyses for life with a single payment, for the price of a bucket of range balls. No subscription, no surprises.
 ```
@@ -157,7 +157,7 @@ Tus vídeos se quedan en tu iPhone: se analizan en el dispositivo y nunca se env
 **Novedades de esta versión**
 
 ```
-Pequeñas mejoras y correcciones.
+La app ya está disponible en alemán y japonés.
 
 Recuerda: tus 3 primeros análisis de vídeo son gratis. Después, desbloquea los análisis ilimitados de por vida con un solo pago, por el precio de un cubo de bolas. Sin suscripción, sin sorpresas.
 ```
@@ -193,3 +193,152 @@ Mêmes textes que la fiche Espagne, avec deux changements :
 | Nombre | `Rhythmix Golf: Ritmo de Swing` | 29 / 30 |
 | Subtítulo | `Metrónomo y análisis de video` | 29 / 30 |
 | Palabras clave | `cadencia,entrenamiento,práctica,entrenador,golfista,hierro,madera,palo,lenta,green,clase,subida` | 95 / 100 |
+
+---
+
+## Deutsch — nouvelle localisation
+
+Dans App Store Connect : menu des langues → **Allemand**. L'app elle-même est traduite en allemand à partir de la 1.0.4.
+Tutoiement (*du*), comme la plupart des apps de sport en allemand. Vocabulaire repris de l'app : *Rückschwung* / *Abschwung*, *Start* / *Top* / *Treffpunkt*, *voller Schwung*, *Putten*.
+
+| Champ | Texte | Longueur |
+|---|---|---|
+| Name | `Rhythmix Golf: Schwungtempo` | 27 / 30 |
+| Untertitel | `Metronom & Videoanalyse` | 23 / 30 |
+| Keywords | `tempo,schwung,putten,rhythmus,rückschwung,abschwung,backswing,training,trainer,zeitlupe,golfer` | 94 / 100 |
+
+*tempo* et *schwung* sont répétés à part, car le titre ne contient que le mot composé *Schwungtempo*.
+
+**Werbetext** (147 / 170)
+
+```
+Miss dein Schwungtempo per Video und finde den Rhythmus der Profis: 3:1 beim vollen Schwung, 2:1 beim Putten. Die ersten 3 Analysen sind kostenlos.
+```
+
+**Beschreibung**
+
+```
+Ein solider Schwung hängt nicht nur von Kraft oder Technik ab. Er hängt vom Tempo ab.
+
+Die besten Spieler der Tour haben eines gemeinsam: Ihr Rückschwung dauert etwa dreimal so lange wie ihr Abschwung. Ein Verhältnis von 3:1 beim vollen Schwung und von 2:1 beim Putten. Groß oder klein, schnell oder langsam: Sie wiederholen diesen Rhythmus Schlag für Schlag, mit bemerkenswerter Konstanz.
+
+Rhythmix Golf misst dein Tempo und hilft dir, diesen Rhythmus zu finden.
+
+MISS DEIN TEMPO PER VIDEO
+Filme deinen Schwung von vorn mit dem Handy. Die App analysiert das Video Bild für Bild und setzt drei Markierungen: Start des Rückschwungs, Top und Treffpunkt. Du siehst sofort die Dauer deines Rückschwungs, deines Abschwungs und dein Verhältnis, mit einem einfachen Tipp: „Dein Rückschwung ist zu langsam: Beschleunige ihn um etwa 0,27 s und behalte denselben Abschwung bei.“
+Sitzt eine Markierung nicht ganz richtig? Verschiebe den Bildstreifen und setze sie auf das genaue Bild.
+
+EIN METRONOM, DAS AUF DEINEN SCHWUNG EINGESTELLT IST
+Nach jeder Analyse wird das Metronom automatisch auf dein Zieltempo eingestellt: Dein Abschwung bleibt, und der Rückschwung wird so angepasst, dass du 3:1 (voller Schwung) oder 2:1 (Putten) erreichst.
+Drei Töne pro Schwung: Start (tief), Top des Rückschwungs (mittel), Treffpunkt (hoch). Schwinge im Takt der Töne, auf der Range oder zu Hause. Der Ton läuft auch im Stumm-Modus und bei gesperrtem Bildschirm weiter.
+Passe die Geschwindigkeit deines Schwungs an, ohne das Verhältnis zu ändern, und die Pause zwischen zwei Schwüngen.
+
+VERFOLGE DEINE FORTSCHRITTE
+Jede Analyse fügt deinem Verlauf einen Punkt hinzu, getrennt für den vollen Schwung und das Putten: Du siehst, wie sich dein Tempo von Training zu Training deinem Ziel nähert.
+
+KOSTENLOS TESTEN, OHNE ABO
+Deine ersten 3 Videoanalysen sind kostenlos. Danach schaltest du unbegrenzte Analysen auf Lebenszeit mit einer einmaligen Zahlung frei, zum Preis eines Korbs Rangebälle. Kein Abo, keine Überraschungen.
+Schon auf einem anderen Gerät gekauft? Tippe auf „Käufe wiederherstellen“.
+
+Deine Videos bleiben auf deinem iPhone: Sie werden auf dem Gerät analysiert und nirgendwohin gesendet.
+```
+
+**Neuerungen in dieser Version**
+
+```
+Die App ist jetzt auch auf Deutsch verfügbar.
+
+Zur Erinnerung: Deine ersten 3 Videoanalysen sind kostenlos. Danach schaltest du unbegrenzte Analysen auf Lebenszeit mit einer einmaligen Zahlung frei, zum Preis eines Korbs Rangebälle. Kein Abo, keine Überraschungen.
+```
+
+**Support-URL / Marketing-URL** : les mêmes que la fiche française.
+
+### Textes des captures et de l'en-tête (allemand)
+
+Refaire les captures avec l'iPhone réglé en allemand.
+
+| Image | Titre (1re ligne, blanc) | Titre (2e ligne, vert) |
+|---|---|---|
+| En-tête | Das Tempo der Profis, | gemessen an deinem Schwung. |
+| Capture 1 | Miss dein Tempo | per Video |
+| Capture 2 | Ein Metronom, eingestellt | auf deinen Schwung |
+| Capture 3 | Und auf dem Grün: | der 2:1-Rhythmus |
+| Capture 4 | Dein Tempo analysiert, | dein Fortschritt im Blick |
+
+Badge suggéré sur la capture 1 : `Dein Verhältnis: 2,0:1 → Ziel 3:1`
+
+---
+
+## 日本語 (japonais) — nouvelle localisation
+
+Dans App Store Connect : menu des langues → **Japonais**. L'app elle-même est traduite en japonais à partir de la 1.0.4.
+Style poli (です / ます), comme la plupart des apps au Japon. Vocabulaire repris de l'app : バックスイング / ダウンスイング, 始動 / トップ / インパクト, フルスイング, パッティング.
+
+| Champ | Texte | Longueur |
+|---|---|---|
+| 名前 | `Rhythmix Golf: スイングテンポ` | 22 / 30 |
+| サブタイトル | `メトロノームとゴルフ動画分析` | 14 / 30 |
+| キーワード | `パター,パッティング,リズム,練習,バックスイング,ダウンスイング,スロー,上達,レッスン,打ちっぱなし,アイアン,ドライバー` | 63 caractères |
+
+*ゴルフ* est dans le sous-titre parce que les Japonais cherchent « ゴルフ » en katakana, pas « Golf ».
+Les mots-clés sont classés du plus important au moins important. Si App Store Connect refuse le champ (certaines limites comptent les caractères japonais plus lourdement), supprime des mots **en partant de la fin** jusqu'à ce qu'il soit accepté.
+
+**プロモーションテキスト** (64 / 170)
+
+```
+スイングのテンポを動画で測り、プロのリズムに合わせよう。フルスイングは3:1、パッティングは2:1。最初の3回の分析は無料です。
+```
+
+**説明**
+
+```
+安定したスイングに必要なのは、力やテクニックだけではありません。大切なのはテンポです。
+
+トッププロには共通点があります。バックスイングの時間がダウンスイングの約3倍なのです。フルスイングでは3:1、パッティングでは2:1。体格やスイングの速さに関係なく、彼らは一打ごとにこのリズムを驚くほど正確に繰り返しています。
+
+Rhythmix Golf はあなたのテンポを測り、このリズムを身につける手助けをします。
+
+動画でテンポを測る
+スマートフォンで正面からスイングを撮影します。アプリが動画を1コマずつ分析し、始動・トップ・インパクトの3つのマーカーを置きます。バックスイングとダウンスイングの時間、そして比率がすぐにわかり、シンプルなアドバイスも表示されます。「バックスイングが遅すぎます。約0.27秒速くして、ダウンスイングはそのままにしましょう。」
+マーカーが少しずれていたら、コマの帯をスライドして正確なコマに合わせられます。
+
+あなたのスイングに合わせたメトロノーム
+分析のたびに、メトロノームが目標テンポに自動で設定されます。ダウンスイングはそのままに、バックスイングを調整して3:1（フルスイング）または2:1（パッティング）にします。
+1回のスイングに3つの音：始動（低音）、トップ（中音）、インパクト（高音）。練習場でも自宅でも、音に合わせてスイングしましょう。マナーモードや画面ロック中でも音は鳴り続けます。
+比率を変えずにスイングの速さを調整したり、スイング間の休みを設定したりできます。
+
+上達を記録する
+分析するたびに、フルスイングとパッティングそれぞれの履歴に点が追加されます。練習を重ねるごとに、テンポが目標に近づいていく様子がわかります。
+
+無料で試せる、サブスクリプションなし
+最初の3回の動画分析は無料です。その後は、練習場のボール1カゴ分の値段で一度お支払いいただくだけで、無制限の分析をずっと使えます。サブスクリプションなし、追加料金なし。
+別のデバイスで購入済みの場合は「購入を復元」をタップしてください。
+
+動画はあなたの iPhone に保存されたままです。分析はデバイス上で行われ、どこにも送信されません。
+```
+
+**このバージョンの新機能**
+
+```
+日本語に対応しました。
+
+最初の3回の動画分析は無料です。その後は、練習場のボール1カゴ分の値段で一度お支払いいただくだけで、無制限の分析をずっと使えます。サブスクリプションなし、追加料金なし。
+```
+
+**サポートURL / マーケティングURL** : les mêmes que la fiche française.
+
+### Textes des captures et de l'en-tête (japonais)
+
+Refaire les captures avec l'iPhone réglé en japonais. Les titres japonais sont courts : une seule ligne par titre peut suffire.
+
+| Image | Titre (1re ligne, blanc) | Titre (2e ligne, vert) |
+|---|---|---|
+| En-tête | プロのテンポを、 | あなたのスイングで測る。 |
+| Capture 1 | 動画で | テンポを測る |
+| Capture 2 | あなたのスイングに | 合わせたメトロノーム |
+| Capture 3 | グリーンでは | 2:1 のリズム |
+| Capture 4 | テンポを分析して | 上達を記録 |
+
+Badge suggéré sur la capture 1 : `あなたの比率：2.0:1 → 目標 3:1`
+
+> Recommandé avant de publier : une relecture par un golfeur japonais, au moins de la fiche et de la fenêtre d'achat de l'app.

@@ -1,4 +1,4 @@
-// Langues (français, anglais, espagnol) : cohérence des fichiers de traduction,
+// Langues (français, anglais, espagnol, allemand, japonais) : cohérence des fichiers de traduction,
 // choix de la langue, formats de nombres / dates / prix, et rendu de l'interface.
 
 import 'dart:convert';
@@ -43,36 +43,36 @@ void main() {
   setUp(() => installFakeStore());
 
   group('fichiers de traduction', () {
-    final fr = arb('fr'), en = arb('en'), es = arb('es');
+    final fr = arb('fr');
+    final others = {'anglais': arb('en'), 'espagnol': arb('es'), 'allemand': arb('de'), 'japonais': arb('ja')};
 
-    test('les trois langues ont exactement les mêmes clés', () {
+    test('toutes les langues ont exactement les mêmes clés', () {
       final keys = fr.keys.toSet()..remove('@@locale');
-      expect(en.keys.toSet()..remove('@@locale'), keys, reason: 'anglais');
-      expect(es.keys.toSet()..remove('@@locale'), keys, reason: 'espagnol');
+      others.forEach((name, m) => expect(m.keys.toSet()..remove('@@locale'), keys, reason: name));
     });
 
-    test('chaque message garde les mêmes variables dans les trois langues', () {
+    test('chaque message garde les mêmes variables dans toutes les langues', () {
       for (final k in fr.keys.where((k) => k != '@@locale')) {
-        expect(placeholders(en[k]!), placeholders(fr[k]!), reason: 'anglais : $k');
-        expect(placeholders(es[k]!), placeholders(fr[k]!), reason: 'espagnol : $k');
+        others.forEach((name, m) => expect(placeholders(m[k]!), placeholders(fr[k]!), reason: '$name : $k'));
       }
     });
 
     test('aucun message vide ni resté en français dans les autres langues', () {
       for (final k in fr.keys.where((k) => k != '@@locale')) {
-        expect(en[k]!.trim(), isNotEmpty, reason: 'anglais : $k');
-        expect(es[k]!.trim(), isNotEmpty, reason: 'espagnol : $k');
+        others.forEach((name, m) => expect(m[k]!.trim(), isNotEmpty, reason: '$name : $k'));
       }
-      // Les textes longs ne doivent pas être identiques au français (oubli de traduction).
+      // Les textes longs ne doivent pas être identiques au français ni à l'anglais (oubli de traduction).
       for (final k in ['filmTip', 'stripHelp', 'metroHelp', 'payBody', 'historyEmpty', 'advicePuttSlow']) {
-        expect(en[k], isNot(fr[k]), reason: 'anglais : $k');
-        expect(es[k], isNot(fr[k]), reason: 'espagnol : $k');
+        others.forEach((name, m) => expect(m[k], isNot(fr[k]), reason: '$name : $k'));
+        for (final name in ['espagnol', 'allemand', 'japonais']) {
+          expect(others[name]![k], isNot(others['anglais']![k]), reason: '$name : $k');
+        }
       }
     });
   });
 
   group('choix de la langue', () {
-    const supported = [Locale('en'), Locale('es'), Locale('fr')];
+    const supported = [Locale('de'), Locale('en'), Locale('es'), Locale('fr'), Locale('ja')];
     Locale pick(List<Locale>? l) => resolveAppLocale(l, supported);
 
     test('la langue de l’appareil, région comprise ou non', () {
@@ -80,21 +80,23 @@ void main() {
       expect(pick(const [Locale('fr', 'CA')]), const Locale('fr'));
       expect(pick(const [Locale('es', 'MX')]), const Locale('es'));
       expect(pick(const [Locale('en', 'GB')]), const Locale('en'));
+      expect(pick(const [Locale('de', 'AT')]), const Locale('de'));
+      expect(pick(const [Locale.fromSubtags(languageCode: 'ja', countryCode: 'JP')]), const Locale('ja'));
     });
 
     test('première langue préférée que l’app traduit', () {
-      expect(pick(const [Locale('de'), Locale('es'), Locale('fr')]), const Locale('es'));
+      expect(pick(const [Locale('it'), Locale('es'), Locale('fr')]), const Locale('es'));
     });
 
     test('langue non traduite ou inconnue : anglais', () {
-      expect(pick(const [Locale('de')]), const Locale('en'));
-      expect(pick(const [Locale('ja'), Locale('pt', 'BR')]), const Locale('en'));
+      expect(pick(const [Locale('it')]), const Locale('en'));
+      expect(pick(const [Locale('ko'), Locale('pt', 'BR')]), const Locale('en'));
       expect(pick(const []), const Locale('en'));
       expect(pick(null), const Locale('en'));
     });
 
-    test('l’application déclare bien les trois langues', () {
-      expect(AppLocalizations.supportedLocales.map((l) => l.languageCode).toSet(), {'fr', 'en', 'es'});
+    test('l’application déclare bien les cinq langues', () {
+      expect(AppLocalizations.supportedLocales.map((l) => l.languageCode).toSet(), {'fr', 'en', 'es', 'de', 'ja'});
     });
   });
 
@@ -107,6 +109,8 @@ void main() {
       expect(fmt1(3.0, 'en'), '3.0');
       expect(fmt3(0.5, 'es'), '0,500');
       expect(fmt2(1.5, 'fr'), '1,50');
+      expect(fmt2(0.81, 'de'), '0,81');
+      expect(fmt2(0.81, 'ja'), '0.81');
     });
 
     test('arrondi inchangé (comme toStringAsFixed)', () {
@@ -153,6 +157,14 @@ void main() {
       expect(en.metroTitle('grand'), 'Metronome · full swing 3:1');
       expect(en.metroTitle('putt'), 'Metronome · putting 2:1');
       expect(es.historyClearTitle('putt'), '¿Borrar el historial del putting?');
+      final de = await AppLocalizations.delegate.load(const Locale('de'));
+      final ja = await AppLocalizations.delegate.load(const Locale('ja'));
+      expect(de.payLeft(1), 'Du hast noch 1 kostenlose Analyse.');
+      expect(de.payLeft(2), 'Du hast noch 2 kostenlose Analysen.');
+      expect(ja.payLeft(1), '無料分析は残り 1 回です。');
+      expect(ja.payLeft(2), '無料分析は残り 2 回です。');
+      expect(de.metroTitle('putt'), 'Metronom · Putten 2:1');
+      expect(ja.metroTitle('grand'), 'メトロノーム · フルスイング 3:1');
       expect(en.resultMetroSet('putt', 2, '0.60', '0.30'),
           'The metronome is set to your target putting tempo 2:1: backswing 0.60 s, downswing 0.30 s.');
     });
@@ -375,8 +387,60 @@ void main() {
     });
   });
 
+  group('interface en allemand', () {
+    const de = Locale('de');
+
+    testWidgets('écran d’accueil et métronome (virgule décimale)', (t) async {
+      await pumpApp(t, locale: de);
+      expect(find.text('🏌️ Voller Schwung'), findsOneWidget);
+      expect(find.text('Metronom · voller Schwung 3:1'), findsOneWidget);
+      expect(find.text('Vollen Schwung analysieren'), findsOneWidget);
+      expect(find.text('Verlauf · voller Schwung'), findsOneWidget);
+      expect(find.text('Rückschwung 0,81 s · Abschwung 0,27 s · Verhältnis 3,00:1 · Schwung 1,08 s'), findsOneWidget);
+      expect(find.text('Starten'), findsOneWidget);
+      expect(find.text('Filmen'), findsOneWidget);
+      expect(find.text('Video auswählen'), findsOneWidget);
+      expect(find.text('Treffpunkt —'), findsOneWidget);
+      expect(find.widgetWithText(TextField, '0,81'), findsOneWidget);
+    });
+
+    testWidgets('textes plus longs : rien ne déborde sur un écran d’iPhone', (t) async {
+      await pumpApp(t, locale: de, prefs: {'free_analyses_used': 3});
+      t.view.physicalSize = const Size(375, 3600);
+      await t.pumpAndSettle();
+      await t.tap(find.text('⛳ Putten'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Freischalten'));
+      await t.pumpAndSettle();
+      expect(find.text('Zum Preis eines Korbs Rangebälle'), findsOneWidget);
+      expect(find.text('Für 2,99 € freischalten'), findsOneWidget);
+      expect(t.takeException(), isNull);
+    });
+  });
+
+  group('interface en japonais', () {
+    const ja = Locale('ja');
+
+    testWidgets('écran d’accueil, métronome et fenêtre d’achat', (t) async {
+      installFakeStore(products: [fakeProduct(price: '¥480', raw: 480, currency: 'JPY')]);
+      await pumpApp(t, locale: ja, prefs: {'free_analyses_used': 3});
+      t.view.physicalSize = const Size(375, 3600);
+      await t.pumpAndSettle();
+      expect(find.text('🏌️ フルスイング'), findsOneWidget);
+      expect(find.text('メトロノーム · フルスイング 3:1'), findsOneWidget);
+      expect(find.text('バックスイング 0.81 秒 · ダウンスイング 0.27 秒 · 比率 3.00:1 · スイング 1.08 秒'), findsOneWidget);
+      expect(find.text('始動 —'), findsOneWidget);
+      expect(find.textContaining('発売記念価格 ¥480（通常 ¥800）。'), findsOneWidget);
+      await t.tap(find.text('ロック解除'));
+      await t.pumpAndSettle();
+      expect(find.text('練習場のボール1カゴ分の値段で'), findsOneWidget);
+      expect(find.text('¥480 でロック解除'), findsOneWidget);
+      expect(t.takeException(), isNull);
+    });
+  });
+
   testWidgets('langue non prise en charge : anglais', (t) async {
-    await pumpApp(t, locale: const Locale('de'));
+    await pumpApp(t, locale: const Locale('it'));
     expect(find.text('🏌️ Full swing'), findsOneWidget);
     expect(find.text('Metronome · full swing 3:1'), findsOneWidget);
   });

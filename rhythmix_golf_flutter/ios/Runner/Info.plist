@@ -11,6 +11,8 @@
 			<string>fr</string>
 			<string>en</string>
 			<string>es</string>
+			<string>de</string>
+			<string>ja</string>
 		</array>
 		<key>CFBundleDisplayName</key>
 		<string>Rhythmix Golf</string>

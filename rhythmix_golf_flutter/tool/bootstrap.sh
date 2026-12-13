@@ -44,8 +44,8 @@ with plist.open('rb') as f:
 d['CFBundleDisplayName'] = 'Rhythmix Golf'
 d['CFBundleName'] = 'Rhythmix Golf'
 # Langues de l'app (lib/l10n/*.arb) : sans cette liste, iOS ne transmet pas
-# l'espagnol ni le français à Flutter et l'app reste en anglais.
-d['CFBundleLocalizations'] = ['en', 'es', 'fr']
+# les langues autres que l'anglais à Flutter et l'app reste en anglais.
+d['CFBundleLocalizations'] = ['en', 'es', 'fr', 'de', 'ja']
 d['CFBundleDevelopmentRegion'] = 'en'
 # Autorisations : texte par défaut en anglais (langue de repli de l'App Store).
 d['NSCameraUsageDescription'] = 'Rhythmix Golf records your swing to measure your tempo.'

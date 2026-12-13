@@ -1,0 +1,5 @@
+/* 日本語の iOS テキスト */
+"CFBundleDisplayName" = "Rhythmix Golf";
+"NSCameraUsageDescription" = "テンポを測るために、Rhythmix Golf があなたのスイングを撮影します。";
+"NSMicrophoneUsageDescription" = "動画の音は、ボールのインパクトを検出するために使います。";
+"NSPhotoLibraryUsageDescription" = "Rhythmix Golf はスイングの動画を開いて分析します。";
