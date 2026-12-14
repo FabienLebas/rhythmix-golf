@@ -1,8 +1,9 @@
 # Fiche App Store — version 1.0.4
 
-Textes à coller dans App Store Connect pour la version 1.0.4 (build 1.0.4+9).
+Textes à coller dans App Store Connect pour la version 1.0.4 (build 1.0.4+10).
 Les longueurs indiquées sont vérifiées (limites Apple : titre 30, sous-titre 30, mots-clés 100, texte promotionnel 170).
 
+Le nom reste **Rhythmix Golf** dans toutes les langues : le sous-titre porte donc les mots les plus importants (*tempo*, *swing*, *métronome*…).
 Règle des mots-clés : un mot déjà présent dans le titre ou le sous-titre ne doit pas être répété dans le champ mots-clés.
 En France, Apple lit à la fois la fiche **Français** et la fiche **Anglais (Royaume-Uni)** : la fiche anglaise (R.-U.) utilise donc d'autres mots-clés que la fiche française, pour couvrir plus de recherches.
 Même principe ailleurs : en Espagne, la fiche Espagnol (Espagne) est lue avec la fiche Anglais (R.-U.) ; aux États-Unis, la fiche Anglais (É.-U.) avec la fiche Espagnol (Mexique).
@@ -13,9 +14,9 @@ Même principe ailleurs : en Espagne, la fiche Espagnol (Espagne) est lue avec l
 
 | Champ | Texte | Longueur |
 |---|---|---|
-| Titre | `Rhythmix Golf : Tempo Swing` | 27 / 30 |
-| Sous-titre | `Métronome et analyse vidéo` | 26 / 30 |
-| Mots-clés | `putting,rythme,ratio,backswing,practice,entraînement,coach,drive,fer,ralenti,golfeur,cadence,green` | 98 / 100 |
+| Titre | `Rhythmix Golf` (inchangé) | 13 / 30 |
+| Sous-titre | `Tempo de swing et métronome` (inchangé) | 27 / 30 |
+| Mots-clés | `analyse,vidéo,putting,rythme,ratio,backswing,practice,entraînement,coach,ralenti,golfeur,cadence` | 96 / 100 |
 
 **Nouveautés de cette version (1.0.4)**
 
@@ -33,9 +34,9 @@ Dans App Store Connect : menu des langues en haut à droite de « Informations d
 
 | Champ | Texte | Longueur |
 |---|---|---|
-| Name | `Rhythmix Golf: Swing Tempo` | 26 / 30 |
-| Subtitle | `Rhythm trainer & metronome` | 26 / 30 |
-| Keywords | `analyser,timing,downswing,putter,iron,wedge,driver,club,slow,motion,lesson,drill,beat,consistency` | 97 / 100 |
+| Name | `Rhythmix Golf` | 13 / 30 |
+| Subtitle | `Swing Tempo & Rhythm Trainer` | 28 / 30 |
+| Keywords | `metronome,analyser,video,timing,backswing,downswing,putting,putter,iron,driver,slow,motion,drill` | 96 / 100 |
 
 **Promotional text** (133 / 170)
 
@@ -103,7 +104,7 @@ Mêmes textes que la fiche R.-U., avec l'orthographe américaine (*analyze*, *an
 
 | Champ | Texte | Longueur |
 |---|---|---|
-| Keywords | `analyzer,video,putting,backswing,downswing,timing,ratio,practice,training,coach,driver,iron,putter` | 98 / 100 |
+| Keywords | `metronome,analyzer,video,putting,backswing,downswing,timing,ratio,practice,coach,driver,iron,putter` | 99 / 100 |
 
 ---
 
@@ -116,9 +117,9 @@ Vocabulaire repris de l'app en espagnol : *subida* / *bajada*, *inicio* / *cima*
 
 | Champ | Texte | Longueur |
 |---|---|---|
-| Nombre | `Rhythmix Golf: Ritmo de Swing` | 29 / 30 |
-| Subtítulo | `Metrónomo y análisis de vídeo` | 29 / 30 |
-| Palabras clave | `putting,cadencia,backswing,ratio,entrenamiento,práctica,entrenador,golfista,hierro,palo,green,clase` | 99 / 100 |
+| Nombre | `Rhythmix Golf` | 13 / 30 |
+| Subtítulo | `Ritmo de swing y metrónomo` | 26 / 30 |
+| Palabras clave | `análisis,vídeo,putting,cadencia,backswing,ratio,entrenamiento,práctica,entrenador,golfista,hierro` | 97 / 100 |
 
 **Texto promocional** (152 / 170)
 
@@ -190,9 +191,9 @@ Mêmes textes que la fiche Espagne, avec deux changements :
 
 | Champ | Texte | Longueur |
 |---|---|---|
-| Nombre | `Rhythmix Golf: Ritmo de Swing` | 29 / 30 |
-| Subtítulo | `Metrónomo y análisis de video` | 29 / 30 |
-| Palabras clave | `cadencia,entrenamiento,práctica,entrenador,golfista,hierro,madera,palo,lenta,green,clase,subida` | 95 / 100 |
+| Nombre | `Rhythmix Golf` | 13 / 30 |
+| Subtítulo | `Ritmo de swing y metrónomo` | 26 / 30 |
+| Palabras clave | `análisis,video,cadencia,entrenamiento,práctica,entrenador,golfista,hierro,madera,palo,green,clase` | 97 / 100 |
 
 ---
 
@@ -203,11 +204,11 @@ Tutoiement (*du*), comme la plupart des apps de sport en allemand. Vocabulaire r
 
 | Champ | Texte | Longueur |
 |---|---|---|
-| Name | `Rhythmix Golf: Schwungtempo` | 27 / 30 |
-| Untertitel | `Metronom & Videoanalyse` | 23 / 30 |
-| Keywords | `tempo,schwung,putten,rhythmus,rückschwung,abschwung,backswing,training,trainer,zeitlupe,golfer` | 94 / 100 |
+| Name | `Rhythmix Golf` | 13 / 30 |
+| Untertitel | `Schwungtempo & Metronom` | 23 / 30 |
+| Keywords | `tempo,schwung,videoanalyse,putten,rhythmus,rückschwung,abschwung,training,trainer,zeitlupe` | 90 / 100 |
 
-*tempo* et *schwung* sont répétés à part, car le titre ne contient que le mot composé *Schwungtempo*.
+*tempo* et *schwung* sont répétés à part, car le sous-titre ne contient que le mot composé *Schwungtempo*.
 
 **Werbetext** (147 / 170)
 
@@ -276,11 +277,11 @@ Style poli (です / ます), comme la plupart des apps au Japon. Vocabulaire re
 
 | Champ | Texte | Longueur |
 |---|---|---|
-| 名前 | `Rhythmix Golf: スイングテンポ` | 22 / 30 |
-| サブタイトル | `メトロノームとゴルフ動画分析` | 14 / 30 |
-| キーワード | `パター,パッティング,リズム,練習,バックスイング,ダウンスイング,スロー,上達,レッスン,打ちっぱなし,アイアン,ドライバー` | 63 caractères |
+| 名前 | `Rhythmix Golf` | 13 / 30 |
+| サブタイトル | `スイングテンポとメトロノーム` | 14 / 30 |
+| キーワード | `ゴルフ,動画,分析,パター,パッティング,リズム,練習,バックスイング,ダウンスイング,スロー,上達,レッスン` | 55 caractères |
 
-*ゴルフ* est dans le sous-titre parce que les Japonais cherchent « ゴルフ » en katakana, pas « Golf ».
+*ゴルフ* est en tête des mots-clés parce que les Japonais cherchent « ゴルフ » en katakana, pas « Golf ».
 Les mots-clés sont classés du plus important au moins important. Si App Store Connect refuse le champ (certaines limites comptent les caractères japonais plus lourdement), supprime des mots **en partant de la fin** jusqu'à ce qu'il soit accepté.
 
 **プロモーションテキスト** (64 / 170)
