@@ -1,6 +1,6 @@
 # Fiche App Store — version 1.0.4
 
-Textes à coller dans App Store Connect pour la version 1.0.4 (build 1.0.4+9).
+Textes à coller dans App Store Connect pour la version 1.0.4 (build 1.0.4+10).
 Les longueurs indiquées sont vérifiées (limites Apple : titre 30, sous-titre 30, mots-clés 100, texte promotionnel 170).
 
 Le nom reste **Rhythmix Golf** dans toutes les langues : le sous-titre porte donc les mots les plus importants (*tempo*, *swing*, *métronome*…).
