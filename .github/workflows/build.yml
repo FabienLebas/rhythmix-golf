@@ -30,7 +30,9 @@ jobs:
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
-          java-version: '17'
+          # Java 21 : le lint de release (lintVitalAnalyzeRelease) d'AGP 9 appelle
+          # List.removeLast(), qui n'existe pas en Java 17 (NoSuchMethodError).
+          java-version: '21'
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: stable
